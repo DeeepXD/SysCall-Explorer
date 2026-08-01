@@ -1,0 +1,25 @@
+# Frontend
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Rust / Tauri
+src-tauri/target/
+target/
+src-tauri/gen/
+
+# Editors and local environment
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Logs and local captures
+*.log
+*.trace.json
+*.trace.jsonl
