@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
+import { useShallow } from "zustand/react/shallow";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useSettingsStore } from "../../app/settingsStore";
 import { filterEvents } from "../filters/filterEvents";
@@ -27,12 +28,12 @@ export function EventTable(): React.JSX.Element {
   const selectedEventId = useSelectionStore((state) => state.selectedEventId);
   const selectEvent = useSelectionStore((state) => state.selectEvent);
   const autoScroll = useSettingsStore((state) => state.autoScroll);
-  const filters = useFilterStore((state) => ({
+  const filters = useFilterStore(useShallow((state) => ({
     categories: state.categories,
     syscall: state.syscall,
     pid: state.pid,
     text: state.text,
-  }));
+  })));
   const filtered = useMemo(
     () => filterEvents(events, filters),
     [events, filters],

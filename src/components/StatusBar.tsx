@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { useShallow } from "zustand/react/shallow";
 import { useSettingsStore } from "../app/settingsStore";
 import { useFilterStore } from "../features/filters/filterStore";
 import { filterEvents } from "../features/filters/filterEvents";
@@ -7,12 +8,12 @@ import { useTraceStore } from "../features/tracing/traceStore";
 export function StatusBar(): React.JSX.Element {
   const { events, backendDropped, evicted, mode, paused } = useTraceStore();
   const eventRetention = useSettingsStore((state) => state.eventRetention);
-  const filters = useFilterStore((state) => ({
+  const filters = useFilterStore(useShallow((state) => ({
     categories: state.categories,
     syscall: state.syscall,
     pid: state.pid,
     text: state.text,
-  }));
+  })));
   const visible = useMemo(
     () => filterEvents(events, filters).length,
     [events, filters],

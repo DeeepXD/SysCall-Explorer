@@ -16,7 +16,7 @@ The interface uses a dense developer-tool layout: processes at left, filters and
 
 ## Project status
 
-**Early MVP (0.1.0).** Process discovery, `strace` attachment, live event delivery, filtering, bounded retention, inspection, pause/resume delivery, and JSON/JSONL session files are implemented. The project targets Linux only. Packaging and behavior across a wider distribution matrix still need field testing.
+**Early MVP (0.1.0).** Process discovery, `strace` attachment, live event delivery, filtering, bounded retention, inspection, pause/resume delivery, and JSON/JSONL session files are implemented. The project targets Linux only and has not been extensively tested yet. Packaging and behavior across a wider distribution matrix still need field testing.
 
 ## Features
 
