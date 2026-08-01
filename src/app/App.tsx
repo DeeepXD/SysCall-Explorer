@@ -142,8 +142,7 @@ export function App(): React.JSX.Element {
         metadata: {
           applicationVersion: "0.1.0",
           traceStartTime: trace.session.startedAt,
-          traceEndTime:
-            trace.mode === "tracing" ? null : new Date().toISOString(),
+          traceEndTime: new Date().toISOString(),
           selectedProcess: trace.session.process,
           backendName: trace.session.backend,
           eventCount: trace.events.length,
@@ -175,6 +174,14 @@ export function App(): React.JSX.Element {
             className="border-b border-red-900 bg-[#271719] px-3 py-2 text-xs text-red-200"
           >
             {trace.error}
+          </div>
+        )}
+        {!trace.error && trace.statusMessage && (
+          <div
+            role="status"
+            className="border-b border-[#39424d] bg-[#171c22] px-3 py-2 text-xs text-[#b9c2cd]"
+          >
+            {trace.statusMessage}
           </div>
         )}
         <EventTable />

@@ -20,6 +20,7 @@ interface TraceState {
   backendDropped: number;
   evicted: number;
   error: string | null;
+  statusMessage: string | null;
   pendingStatus: TraceStatus | null;
   setMode: (mode: TraceMode) => void;
   setSession: (session: TraceSession) => void;
@@ -41,6 +42,7 @@ const initialState = {
   backendDropped: 0,
   evicted: 0,
   error: null,
+  statusMessage: null,
   pendingStatus: null,
 };
 
@@ -50,7 +52,13 @@ export const useTraceStore = create<TraceState>((set, get) => ({
     set({ mode, error: mode === "starting" ? null : get().error }),
   setSession: (session) => {
     const pendingStatus = get().pendingStatus;
-    set({ session, mode: "tracing", error: null, pendingStatus: null });
+    set({
+      session,
+      mode: "tracing",
+      error: null,
+      statusMessage: null,
+      pendingStatus: null,
+    });
     if (pendingStatus?.sessionId === session.id)
       get().handleStatus(pendingStatus);
   },
@@ -78,10 +86,16 @@ export const useTraceStore = create<TraceState>((set, get) => ({
       set({
         mode: "error",
         error: status.message ?? "The trace failed.",
+        statusMessage: null,
         paused: false,
       });
     } else if (status.state === "ended") {
-      set({ mode: "ended", error: status.message, paused: false });
+      set({
+        mode: "ended",
+        error: null,
+        statusMessage: status.message,
+        paused: false,
+      });
     }
   },
   setBackendDropped: (backendDropped) => set({ backendDropped }),
@@ -94,7 +108,8 @@ export const useTraceStore = create<TraceState>((set, get) => ({
     useSelectionStore.getState().selectEvent(null);
     set(initialState);
   },
-  fail: (error) => set({ mode: "error", error, paused: false }),
+  fail: (error) =>
+    set({ mode: "error", error, statusMessage: null, paused: false }),
   loadImported: (document) => {
     useSelectionStore.getState().selectEvent(null);
     const retention = useSettingsStore.getState().eventRetention;

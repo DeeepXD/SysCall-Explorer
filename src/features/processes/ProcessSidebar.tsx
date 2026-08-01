@@ -19,6 +19,9 @@ export function ProcessSidebar(): React.JSX.Element {
       ),
     [normalizedSearch, processes],
   );
+  const selectedProcess =
+    processes.find((process) => process.pid === selectedPid) ??
+    session?.process;
 
   return (
     <aside
@@ -41,10 +44,11 @@ export function ProcessSidebar(): React.JSX.Element {
         />
       </div>
 
-      <div className="grid grid-cols-[58px_minmax(0,1fr)_60px] border-b border-line px-3 py-1.5 text-[10px] uppercase tracking-wider text-muted">
+      <div className="grid grid-cols-[48px_minmax(0,1fr)_42px_54px] border-b border-line px-3 py-1.5 text-[10px] uppercase tracking-wider text-muted">
         <span>PID</span>
         <span>Name</span>
-        <span className="text-right">Memory</span>
+        <span className="text-right">CPU</span>
+        <span className="text-right">Mem</span>
       </div>
       <div
         className="min-h-0 flex-1 overflow-auto"
@@ -77,7 +81,7 @@ export function ProcessSidebar(): React.JSX.Element {
               title={
                 process.commandLine ?? process.executablePath ?? process.name
               }
-              className={`grid h-[43px] w-full grid-cols-[58px_minmax(0,1fr)_60px] items-center border-b border-[#20242b] px-3 text-left text-xs transition-colors disabled:opacity-45 ${
+              className={`grid h-[43px] w-full grid-cols-[48px_minmax(0,1fr)_42px_54px] items-center border-b border-[#20242b] px-3 text-left text-xs transition-colors disabled:opacity-45 ${
                 selected
                   ? "bg-[#1c2938] text-white"
                   : "text-[#c8cdd5] hover:bg-raised"
@@ -95,16 +99,36 @@ export function ProcessSidebar(): React.JSX.Element {
                 </span>
               </span>
               <span className="text-right font-mono text-[10px] text-muted">
+                {process.cpuUsage.toFixed(1)}%
+              </span>
+              <span className="text-right font-mono text-[10px] text-muted">
                 {formatBytes(process.memoryBytes).replace(" ", "")}
               </span>
             </button>
           );
         })}
       </div>
-      {selectedPid !== null && !locked && (
+      {selectedProcess && (
         <div className="border-t border-line p-3 text-[10px] leading-relaxed text-muted">
-          CPU values are sampled between refreshes. Processes may disappear at
-          any time.
+          <div
+            className="truncate text-[#aeb6c1]"
+            title={
+              selectedProcess.executablePath ?? "Executable path unavailable"
+            }
+          >
+            {selectedProcess.executablePath ?? "Executable path unavailable"}
+          </div>
+          <div
+            className="mt-1 truncate"
+            title={selectedProcess.commandLine ?? "Command line unavailable"}
+          >
+            {selectedProcess.commandLine ?? "Command line unavailable"}
+          </div>
+          {!locked && (
+            <div className="mt-1 text-[#697381]">
+              CPU is sampled between refreshes.
+            </div>
+          )}
         </div>
       )}
     </aside>
