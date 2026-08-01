@@ -1,0 +1,117 @@
+{
+  "metadata": {
+    "applicationVersion": "0.1.0",
+    "traceStartTime": "2026-01-15T10:00:00Z",
+    "traceEndTime": "2026-01-15T10:00:00.042Z",
+    "selectedProcess": {
+      "pid": 4242,
+      "name": "demo-worker",
+      "executablePath": "/usr/bin/demo-worker",
+      "commandLine": "demo-worker --synthetic",
+      "user": "demo",
+      "cpuUsage": 0.5,
+      "memoryBytes": 8388608,
+      "status": "Sleeping"
+    },
+    "backendName": "synthetic-sample",
+    "eventCount": 6,
+    "filtersUsed": {
+      "categories": ["file", "network", "process", "memory", "signal", "time", "security", "other"],
+      "syscall": "",
+      "pid": "",
+      "text": ""
+    }
+  },
+  "events": [
+    {
+      "id": "sample:1",
+      "sessionId": "sample",
+      "pid": 4242,
+      "threadId": 4242,
+      "processName": "demo-worker",
+      "timestamp": 1768471200.001,
+      "duration": 0.000021,
+      "syscallName": "openat",
+      "arguments": "AT_FDCWD, \"/tmp/demo-input.txt\", O_RDONLY|O_CLOEXEC",
+      "result": "3",
+      "errno": null,
+      "category": "file",
+      "rawLine": "1768471200.001000 openat(AT_FDCWD, \"/tmp/demo-input.txt\", O_RDONLY|O_CLOEXEC) = 3 <0.000021>"
+    },
+    {
+      "id": "sample:2",
+      "sessionId": "sample",
+      "pid": 4242,
+      "threadId": 4242,
+      "processName": "demo-worker",
+      "timestamp": 1768471200.003,
+      "duration": 0.000009,
+      "syscallName": "read",
+      "arguments": "3, \"synthetic payload\\n\", 4096",
+      "result": "18",
+      "errno": null,
+      "category": "file",
+      "rawLine": "1768471200.003000 read(3, \"synthetic payload\\n\", 4096) = 18 <0.000009>"
+    },
+    {
+      "id": "sample:3",
+      "sessionId": "sample",
+      "pid": 4242,
+      "threadId": 4242,
+      "processName": "demo-worker",
+      "timestamp": 1768471200.008,
+      "duration": 0.000014,
+      "syscallName": "mmap",
+      "arguments": "NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0",
+      "result": "0x7f0000000000",
+      "errno": null,
+      "category": "memory",
+      "rawLine": "1768471200.008000 mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7f0000000000 <0.000014>"
+    },
+    {
+      "id": "sample:4",
+      "sessionId": "sample",
+      "pid": 4242,
+      "threadId": 4242,
+      "processName": "demo-worker",
+      "timestamp": 1768471200.015,
+      "duration": 0.000033,
+      "syscallName": "connect",
+      "arguments": "4, {sa_family=AF_INET, sin_port=htons(9), sin_addr=inet_addr(\"127.0.0.1\")}, 16",
+      "result": "-1 ECONNREFUSED (Connection refused)",
+      "errno": "ECONNREFUSED",
+      "category": "network",
+      "rawLine": "1768471200.015000 connect(4, {sa_family=AF_INET, sin_port=htons(9), sin_addr=inet_addr(\"127.0.0.1\")}, 16) = -1 ECONNREFUSED (Connection refused) <0.000033>"
+    },
+    {
+      "id": "sample:5",
+      "sessionId": "sample",
+      "pid": 4242,
+      "threadId": 4243,
+      "processName": "demo-worker",
+      "timestamp": 1768471200.027,
+      "duration": 0.000018,
+      "syscallName": "clone",
+      "arguments": "child_stack=NULL, flags=CLONE_VM|CLONE_THREAD|SIGCHLD",
+      "result": "4243",
+      "errno": null,
+      "category": "process",
+      "rawLine": "[pid 4242] 1768471200.027000 clone(child_stack=NULL, flags=CLONE_VM|CLONE_THREAD|SIGCHLD) = 4243 <0.000018>"
+    },
+    {
+      "id": "sample:6",
+      "sessionId": "sample",
+      "pid": 4242,
+      "threadId": 4242,
+      "processName": "demo-worker",
+      "timestamp": 1768471200.042,
+      "duration": null,
+      "syscallName": "SIGTERM",
+      "arguments": "--- SIGTERM {si_signo=SIGTERM, si_code=SI_USER} ---",
+      "result": null,
+      "errno": null,
+      "category": "signal",
+      "rawLine": "1768471200.042000 --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER} ---"
+    }
+  ]
+}
